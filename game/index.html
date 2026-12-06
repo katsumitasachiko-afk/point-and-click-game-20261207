@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142c32">
+  <title>When the Tide Remembers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="adventure" aria-label="When the Tide Remembers, a lighthouse adventure">
+    <canvas id="scene" width="1280" height="720" tabindex="0" aria-describedby="controls" aria-label="Click to walk and interact. Tab selects objects. Enter uses them. Escape pauses."></canvas>
+    <p id="controls" class="screen-reader-only">Tab and Shift Tab explore objects and inventory. Enter or Space uses the highlighted object. Select a carried object before using it. J reads the journal; H offers a clue. Escape pauses. M controls sound.</p>
+    <p id="spoken" class="screen-reader-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript>This adventure needs JavaScript enabled to paint its scenes and respond to your choices.</noscript>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
