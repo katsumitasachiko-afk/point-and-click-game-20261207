@@ -23,7 +23,13 @@ function handInDirectory(source: string, target: string): void {
   }
 }
 
-mkdirSync(destination, { recursive: true }); chmodSync(destination, 0o755);
+mkdirSync(destination, { recursive: true });
+try {
+  chmodSync(destination, 0o755);
+} catch (error) {
+  const code = (error as NodeJS.ErrnoException).code;
+  if (code !== 'EPERM' && code !== 'EACCES') throw error;
+}
 handInDirectory(join(repository, 'game'), join(destination, 'game'));
 handInDirectory(join(repository, 'screenshots'), join(destination, 'screenshots'));
 const dossier = buildDossier(destination, caps);
